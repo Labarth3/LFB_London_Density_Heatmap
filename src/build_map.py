@@ -120,8 +120,8 @@ def main():
             min_opacity=0.2, show=False).add_to(m)
 
     # 3. LFB fire stations
-    actives = folium.FeatureGroup(name="Active fire stations")
-    fermees = folium.FeatureGroup(name="Stations closed in 2014")
+    active_stations = folium.FeatureGroup(name="Active fire stations")
+    closed_stations = folium.FeatureGroup(name="Stations closed in 2014")
     for s in stations:
         closed = s["status"] != "active"
         folium.CircleMarker(
@@ -137,9 +137,9 @@ def main():
                 max_width=260,
             ),
             tooltip=s["station"],
-        ).add_to(fermees if closed else actives)
-    actives.add_to(m)
-    fermees.add_to(m)
+        ).add_to(closed_stations if closed else active_stations)
+    active_stations.add_to(m)
+    closed_stations.add_to(m)
 
     title = """
     <div style="position:fixed;top:12px;left:60px;z-index:9999;background:rgba(255,255,255,.92);
