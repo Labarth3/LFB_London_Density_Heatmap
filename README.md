@@ -1,71 +1,72 @@
-# Où vivent les Londoniens, et où sont leurs pompiers ?
+# Where do Londoners live, and where are their fire stations?
 
-**En bref :** une carte interactive de Londres qui colore chacun des 33 arrondissements selon le **nombre d'habitants au km²**, et y place les **113 casernes de pompiers** de la ville (la *London Fire Brigade*, ou LFB), dont les **10 fermées en 2014**. On voit d'un coup d'œil si les casernes se trouvent là où vivent les gens.
+**In short:** an interactive map of London that colours each of the 33 boroughs by **number of residents per km²**, and shows the city's **113 fire stations** (London Fire Brigade, or LFB), including the **10 closed in 2014**. At a glance, you can see whether fire stations are where people live.
 
-**[Ouvrir la carte](https://labarth3.github.io/LFB_London_Density_Heatmap/)**
+**[Open the map](https://labarth3.github.io/LFB_London_Density_Heatmap/)**
 
-## Comment lire la carte
+## How to read the map
 
-- **Les couleurs** indiquent la densité de population : du jaune pâle (peu d'habitants au km²) au rouge foncé (quartiers très peuplés). La légende est en haut à droite.
-- **Les points bleus** sont les casernes en service, **les points rouges** celles fermées en 2014.
-- **Passez la souris sur un arrondissement** pour voir son nom, s'il est au centre ou en périphérie, sa population, sa densité en 2021 et en 1999, et son nombre de casernes.
-- **Cliquez sur un point** pour voir le nom et l'adresse de la caserne.
-- **Le panneau en haut à droite** permet d'afficher d'autres vues :
+- **Colours** show population density: from pale yellow (few residents per km²) to dark red (very crowded boroughs). The legend is at the top right.
+- **Blue dots** are active fire stations, **red dots** are the stations closed in 2014.
+- **Hover over a borough** to see its name, whether it is in central or outer London, its population, its density in 2021 and 1999, and its number of fire stations.
+- **Click on a dot** to see the station's name and address.
+- **The panel at the top right** switches between views:
 
-| Vue | Ce qu'elle montre |
+| View | What it shows |
 | --- | --- |
-| Densité 2021 (recensement) | La vue par défaut, avec les chiffres du dernier recensement britannique |
-| Densité 1999 | Les mêmes couleurs avec les chiffres de 1999, pour voir comment Londres s'est densifiée |
-| Heatmap de densité 2021 | Une « carte de chaleur » : plus c'est intense, plus le quartier est peuplé |
-| Casernes en service / fermées en 2014 | Pour afficher ou masquer chaque groupe de casernes |
+| Density 2021 (census) | The default view, using the latest UK census |
+| Density 1999 | Same colours with 1999 figures, to see how London has become denser |
+| Density heatmap 2021 | A "heat" view: the more intense, the more crowded the borough |
+| Active fire stations / Stations closed in 2014 | Show or hide each group of stations |
 
-## Ce qu'on y voit
+## What the map shows
 
-- **Le centre est à la fois très dense et bien équipé.** Tower Hamlets, l'arrondissement le plus dense (15 700 habitants au km²), compte 5 casernes.
-- **Certains quartiers périphériques très peuplés ont peu de casernes.** Haringey et Harrow ont chacun plus de 260 000 habitants pour seulement 2 casernes sur leur territoire.
-- **Les 10 casernes fermées en 2014 se trouvaient surtout au centre**, là où la densité est la plus forte.
+- **Central London is both very dense and well covered.** Tower Hamlets, the densest borough (15,700 residents per km²), has 5 fire stations.
+- **Some crowded outer boroughs have few stations.** Haringey and Harrow each have more than 260,000 residents and only 2 fire stations within their borders.
+- **Most of the 10 stations closed in 2014 were in central London**, where density is highest.
 
-Ces observations sont indicatives : une caserne intervient aussi dans les arrondissements voisins. Elles rejoignent cependant l'analyse principale, [LFB Intelligence](https://github.com/Labarth3/lfb-intelligence), qui montre que **la distance jusqu'à la caserne explique l'essentiel des retards** et que les camions mettent **48 secondes de plus** à arriver en périphérie qu'au centre.
+These observations are indicative: a station also covers neighbouring boroughs. They match the main analysis, [LFB Intelligence](https://github.com/Labarth3/lfb-intelligence), which shows that **the distance to the nearest station explains most delays**, and that fire engines take **48 seconds longer** to arrive in outer London than in central London.
 
-La carte des casernes seule est dans [LFB-Map](https://github.com/Labarth3/LFB-Map).
+The stations-only map is in [LFB-Map](https://github.com/Labarth3/LFB-Map).
 
-## Partie technique
+## Technical section
 
-### Contenu du dépôt
+### Repository contents
 
 ```
-├── index.html                         La carte (il suffit de l'ouvrir dans un navigateur)
-├── src/build_map.py                   Le programme qui fabrique la carte
+├── index.html                         The map (just open it in a browser)
+├── src/build_map.py                   The program that builds the map
 ├── data/
-│   ├── london_boroughs_density_1999.geojson   Contours des 33 arrondissements et densité 1999
-│   ├── census_2021_boroughs.csv               Population et densité 2021
-│   └── lfb_stations.csv                       Les 113 casernes (coordonnées, statut)
-└── density_1999_original.html         Première version de la carte (densité 1999 seule)
+│   ├── london_boroughs_density_1999.geojson   Boundaries of the 33 boroughs and 1999 density
+│   ├── census_2021_boroughs.csv               2021 population and density
+│   └── lfb_stations.csv                       The 113 fire stations (coordinates, status)
+└── density_1999_original.html         First version of the map (1999 density only)
 ```
 
-### Refaire la carte
+### Rebuilding the map
 
-Il faut Python 3.10 ou plus récent.
+Requires Python 3.10 or later.
 
 ```bash
 pip install -r requirements.txt
-python src/build_map.py      # recrée index.html à partir des fichiers de data/
+python src/build_map.py      # rebuilds index.html from the files in data/
 ```
 
 ### Sources
 
-- Densité 2021 : ONS (l'institut statistique britannique), recensement 2021, tables TS001 (population) et TS006 (densité), via [Nomis](https://www.nomisweb.co.uk/sources/census_2021_ts)
-- Contours et densité 1999 : London Datastore, *Land Area and Population Density, Ward and Borough*
-- Casernes : liste et coordonnées reprises de [LFB-Map](https://github.com/Labarth3/LFB-Map)
+- 2021 density: ONS (the UK statistics office), Census 2021, tables TS001 (population) and TS006 (density), via [Nomis](https://www.nomisweb.co.uk/sources/census_2021_ts)
+- Boundaries and 1999 density: London Datastore, *Land Area and Population Density, Ward and Borough*
+- Fire stations: list and coordinates from [LFB-Map](https://github.com/Labarth3/LFB-Map)
+- Background map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 
-### Pistes d'amélioration
+### Ideas for improvement
 
-- Afficher les temps d'intervention moyens par arrondissement calculés dans le projet principal.
-- Calculer la zone réellement couverte par chaque caserne en moins de 6 minutes de trajet.
+- Show the average response time per borough computed in the main project.
+- Compute the area each station can actually reach within 6 minutes.
 
-### Outils
+### Tools
 
-Python et la bibliothèque folium, qui produit des cartes Leaflet (la technologie de carte interactive utilisée par de nombreux sites).
+Python and the folium library, which produces Leaflet maps (the interactive map technology used by many websites).
 
 ---
 
