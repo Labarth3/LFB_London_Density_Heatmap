@@ -1,5 +1,7 @@
 # Where do Londoners live, and where are their fire stations?
 
+> **Part of a larger project.** This map is one piece of [LFB Intelligence](https://github.com/Labarth3/lfb-intelligence), an analysis of 17 years of London Fire Brigade response times (data warehouse, reports and all the maps: [project website](https://labarth3.github.io/lfb-intelligence/)). It is kept here as a standalone repository so you can reuse it on its own.
+
 **In short:** an interactive map of London that colours each of the 33 boroughs by **number of residents per km²**, and shows the city's **113 fire stations** (London Fire Brigade, or LFB), including the **10 closed in 2014**. At a glance, you can see whether fire stations are where people live.
 
 **[Open the map](https://labarth3.github.io/LFB_London_Density_Heatmap/)**
